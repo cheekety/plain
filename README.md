@@ -70,4 +70,6 @@ minSdk 30, targetSdk 35. The release build is signed with the debug key so it in
 straight away; set up your own signing config before publishing anywhere.
 
 `build-local.sh` is a fallback that builds a signed APK without Gradle or the Android SDK
-(using Ubuntu's `aapt`, `dalvik-exchange`, `zipalign` and `apksigner`, plus `kotlinc`).
+(using Ubuntu's `aapt`, `dalvik-exchange`, `zipalign` and `apksigner`, plus `kotlinc`,
+Retrolambda and a Java 8 runtime to desugar the Kotlin stdlib's lambdas, which the old
+`dx` dexer can't convert on its own).

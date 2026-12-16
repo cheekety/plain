@@ -55,6 +55,7 @@ class HomeActivity : Activity() {
     private var builtVersion = -1
     private var builtDark = false
     private var batteryRegistered = false
+    private var builtConfigKey = ""
 
     private val launcherApps by lazy { getSystemService(LauncherApps::class.java) }
 
@@ -143,8 +144,15 @@ class HomeActivity : Activity() {
 
     override fun onConfigurationChanged(newConfig: Configuration) {
         super.onConfigurationChanged(newConfig)
-        if (Palette.isDark(this, prefs) != builtDark) recreate() else build()
+        if (Palette.isDark(this, prefs) != builtDark) { recreate(); return }
+        // Only redraw when something that affects our layout changed. HyperOS sends
+        // configuration changes quite often; rebuilding on each one makes the screen flash.
+        val key = layoutConfigKey(newConfig)
+        if (key != builtConfigKey) build()
     }
+
+    private fun layoutConfigKey(c: Configuration) =
+        "${c.densityDpi}|${c.fontScale}|${c.screenWidthDp}|${c.locales}"
 
     // ------------------------------------------------------------------ building
 
@@ -152,6 +160,7 @@ class HomeActivity : Activity() {
         pal = Palette.of(this, prefs)
         builtDark = pal.dark
         builtVersion = prefs.version
+        builtConfigKey = layoutConfigKey(resources.configuration)
         val drawerWasOpen = this::drawer.isInitialized && isDrawerOpen()
 
         root.removeAllViews()
