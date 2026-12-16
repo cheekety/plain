@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Three short horizontal lines: a list of app names, nothing else. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path android:fillColor="#FFFFFFFF" android:pathData="M38,40h32v4h-32z" />
+    <path android:fillColor="#FFFFFFFF" android:pathData="M38,52h24v4h-24z" />
+    <path android:fillColor="#FFFFFFFF" android:pathData="M38,64h28v4h-28z" />
+</vector>

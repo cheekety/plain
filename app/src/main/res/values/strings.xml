@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Plain</string>
+    <string name="settings">Plain settings</string>
+    <string name="choose_app">Choose app</string>
+</resources>
